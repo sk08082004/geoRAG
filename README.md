@@ -262,9 +262,3 @@ The current API includes system, document, ingestion, search, and grounded-answe
 This public-release workspace uses the MIT License.
 
 See [LICENSE](LICENSE).
-
-## License
-
-This public-release workspace uses the MIT License.
-
-See [LICENSE](LICENSE).
