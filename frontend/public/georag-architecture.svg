@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1140" viewBox="0 0 1600 1140" role="img" aria-labelledby="title description">
+  <title id="title">geoRAG document ingestion and research workflow</title>
+  <desc id="description">PDF documents are processed and stored in PostgreSQL and Qdrant. A user question triggers PostgreSQL full-text keyword search and Qdrant semantic search. Reciprocal Rank Fusion combines the results, optional Cohere reranking reorders them, and Gemini generates an answer with citations.</desc>
+  <defs>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#F28C28" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#929292" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #F5F5F5; }
+      .title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+      .subtitle { font-size: 17px; fill: #929292; }
+      .lane-title { font-size: 21px; font-weight: 700; }
+      .step { font-size: 18px; font-weight: 650; }
+      .detail { font-size: 14px; fill: #929292; }
+      .search-label { font-size: 17px; font-weight: 700; }
+      .tag { font-size: 12px; font-weight: 650; letter-spacing: 0.3px; }
+      .storage-title { font-size: 16px; font-weight: 700; }
+      .storage-detail { font-size: 13px; fill: #929292; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1140" rx="24" fill="#0B0B0D"/>
+  <text class="title" x="800" y="58" text-anchor="middle">How geoRAG works</text>
+  <text class="subtitle" x="800" y="88" text-anchor="middle">From research documents to grounded answers with page citations</text>
+
+  <rect x="48" y="122" width="720" height="910" rx="22" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <rect x="832" y="122" width="720" height="910" rx="22" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+
+  <circle cx="91" cy="166" r="18" fill="#F28C28"/>
+  <text class="tag" x="91" y="170" text-anchor="middle" fill="#0B0B0D">01</text>
+  <text class="lane-title" x="122" y="173">Document ingestion</text>
+
+  <circle cx="875" cy="166" r="18" fill="#FFB15C"/>
+  <text class="tag" x="875" y="170" text-anchor="middle" fill="#0B0B0D">02</text>
+  <text class="lane-title" x="906" y="173">Research and question answering</text>
+
+  <rect x="224" y="205" width="368" height="72" rx="15" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="408" y="248" text-anchor="middle">PDF Documents</text>
+  <path d="M408 277V317" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="224" y="317" width="368" height="78" rx="15" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="408" y="350" text-anchor="middle">geoRAG Application</text>
+  <rect x="353" y="361" width="110" height="22" rx="11" fill="#F28C28"/>
+  <text class="tag" x="408" y="376" text-anchor="middle" fill="#0B0B0D">FASTAPI</text>
+  <path d="M408 395V435" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="224" y="435" width="368" height="78" rx="15" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="408" y="482" text-anchor="middle">Document Processing</text>
+  <path d="M408 513V544H248V578" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <path d="M408 513V544H584V578" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+
+  <rect x="91" y="578" width="314" height="154" rx="16" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <rect x="111" y="597" width="124" height="23" rx="11.5" fill="#F28C28"/>
+  <text class="tag" x="173" y="613" text-anchor="middle" fill="#0B0B0D">DOCUMENT DATA</text>
+  <text class="storage-title" x="111" y="652">PostgreSQL</text>
+  <text class="storage-detail" x="111" y="677">Document details, metadata,</text>
+  <text class="storage-detail" x="111" y="697">pages and text chunks</text>
+
+  <rect x="431" y="578" width="314" height="154" rx="16" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <rect x="451" y="597" width="128" height="23" rx="11.5" fill="#FFB15C"/>
+  <text class="tag" x="515" y="613" text-anchor="middle" fill="#0B0B0D">SEMANTIC SEARCH</text>
+  <text class="storage-title" x="451" y="652">Qdrant</text>
+  <text class="storage-detail" x="451" y="677">Document embeddings for</text>
+  <text class="storage-detail" x="451" y="697">semantic search</text>
+
+  <rect x="1008" y="201" width="368" height="64" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="1192" y="240" text-anchor="middle">User Question</text>
+  <path d="M1192 265V294" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="1008" y="294" width="368" height="72" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="1192" y="325" text-anchor="middle">geoRAG Application</text>
+  <rect x="1137" y="336" width="110" height="21" rx="10.5" fill="#F28C28"/>
+  <text class="tag" x="1192" y="351" text-anchor="middle" fill="#0B0B0D">FASTAPI</text>
+
+  <rect x="848" y="382" width="692" height="230" rx="18" fill="none" stroke="#929292" stroke-width="1.5"/>
+  <text class="tag" x="866" y="379" fill="#FFB15C">HYBRID RETRIEVAL</text>
+  <path d="M1192 366V378H1016" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1192 366V378H1368" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1016 378V394" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <path d="M1368 378V394" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <rect x="866" y="394" width="300" height="92" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="search-label" x="1016" y="430" text-anchor="middle">Semantic Search</text>
+  <text class="detail" x="1016" y="457" text-anchor="middle">Qdrant embeddings</text>
+  <rect x="1218" y="394" width="300" height="92" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="search-label" x="1368" y="430" text-anchor="middle">Keyword Search</text>
+  <text class="detail" x="1368" y="457" text-anchor="middle">PostgreSQL full-text</text>
+
+  <path d="M1016 486V506H1080V528" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <path d="M1368 486V506H1304V528" fill="none" stroke="#F28C28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-orange)"/>
+  <rect x="1008" y="528" width="368" height="72" rx="14" fill="#171719" stroke="#FFB15C" stroke-width="1.7"/>
+  <text class="step" x="1192" y="557" text-anchor="middle">Merge and Rank Results</text>
+  <text class="detail" x="1192" y="582" text-anchor="middle">Reciprocal Rank Fusion (RRF)</text>
+  <path d="M1192 600V631" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="1008" y="631" width="368" height="72" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="1192" y="661" text-anchor="middle">Optional Cohere Reranking</text>
+  <text class="detail" x="1192" y="685" text-anchor="middle">RRF ordering is the fallback</text>
+  <path d="M1192 703V733" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="1008" y="733" width="368" height="64" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="1192" y="772" text-anchor="middle">Relevant Document Passages</text>
+  <path d="M1192 797V826" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="1008" y="826" width="368" height="72" rx="14" fill="#171719" stroke="#929292" stroke-width="1.5"/>
+  <text class="step" x="1192" y="857" text-anchor="middle">AI Answer Generation</text>
+  <rect x="1124" y="868" width="136" height="21" rx="10.5" fill="#F28C28"/>
+  <text class="tag" x="1192" y="883" text-anchor="middle" fill="#0B0B0D">GOOGLE GEMINI</text>
+  <path d="M1192 898V927" fill="none" stroke="#F28C28" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+
+  <rect x="1008" y="927" width="368" height="72" rx="14" fill="#2A1C12" stroke="#F28C28" stroke-width="1.5"/>
+  <text class="step" x="1192" y="959" text-anchor="middle">Answer with Citations</text>
+  <text class="detail" x="1192" y="982" text-anchor="middle">Linked to source document pages</text>
+
+  <path d="M745 655H790V440H866" fill="none" stroke="#929292" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+  <path d="M248 732V1012H1570V440H1518" fill="none" stroke="#929292" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-muted)"/>
+
+  <text class="detail" x="800" y="1082" text-anchor="middle">Documents are processed once; both stores support finding the right passages for each question.</text>
+</svg>
