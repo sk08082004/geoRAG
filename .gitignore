@@ -39,6 +39,10 @@ venv/
 !/others/benchmarking_V1.0/public_screenshots/pdf-viewer.png
 !/others/benchmarking_V1.0/public_screenshots/research.png
 !/others/benchmarking_V1.0/public_screenshots/workspace.png
+!/others/benchmarking_V1.0/public_screenshots/index.png
+!/others/benchmarking_V1.0/public_screenshots/pdf-viewer.png
+!/others/benchmarking_V1.0/public_screenshots/research.png
+!/others/benchmarking_V1.0/public_screenshots/workspace.png
 
 # Private PDF development data and generated document artifacts
 *.pdf

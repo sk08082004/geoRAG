@@ -34,7 +34,7 @@ The application is intended for local or self-hosted research workflows. It does
 The document index shows the available PDF library, document status, page count, file size, and preview/navigation controls.
 
 <p align="center">
-  <img src="frontend/public/readme/index.png" alt="geoRAG document library and index" width="100%" />
+  <img src="others/benchmarking_V1.0/public_screenshots/index.png" alt="geoRAG document library and index" width="100%" />
 </p>
 
 #### 2. PDF Viewer
@@ -42,7 +42,7 @@ The document index shows the available PDF library, document status, page count,
 The PDF workspace opens a selected document, displays its current page, and provides page navigation and document context.
 
 <p align="center">
-  <img src="frontend/public/readme/pdf-viewer.png" alt="geoRAG PDF viewer and page navigation" width="100%" />
+  <img src="others/benchmarking_V1.0/public_screenshots/pdf-viewer.png" alt="geoRAG PDF viewer and page navigation" width="100%" />
 </p>
 
 #### 3. AI Research and Citations
@@ -50,7 +50,7 @@ The PDF workspace opens a selected document, displays its current page, and prov
 The research panel shows a real focused-document question, a completed Gemini answer, citation markers, and source evidence controls.
 
 <p align="center">
-  <img src="frontend/public/readme/research.png" alt="geoRAG AI research response with citations" width="100%" />
+  <img src="others/benchmarking_V1.0/public_screenshots/research.png" alt="geoRAG AI research response with citations" width="100%" />
 </p>
 
 ## Why geoRAG?
@@ -89,22 +89,23 @@ PostgreSQL stores document metadata, versions, page text, chunks, ingestion jobs
 
 ## Performance & Efficiency
 
-Verified local component measurements from the reproducible 2026-12-31 audit:
+The canonical current RAG speed and quality report is:
 
-- **Synthetic PDF extraction:** 31.384 ms median for 10 pages / 33,181 characters
-  (318.638 pages/s median).
-- **Embedding batch:** 703.813 ms median for 32 texts / 384 dimensions
-  (45.467 texts/s median).
-- **Health endpoint:** 12.340 ms median across 20 local requests.
-- **Production frontend build:** 44.188 s for one full `npm run build`.
+[RAG_SPEED_TEST_COMPLETE.md](others/benchmarking_V1.0/RAG_SPEED_TEST_COMPLETE.md)
 
-These are local component/build measurements, not live end-to-end application
-latency. Live Qdrant, PostgreSQL, Cohere, Gemini, SSE, and browser measurements
-remain explicitly limited in the detailed report.
+The historical retrieval and RAG evaluation reference is:
 
-See [the detailed geoRAG performance audit](others/GEORAG_PERFORMANCE_AUDIT.md)
-for methodology, environment, limitations, reproducibility instructions, and
-all measured results.
+[BENCHMARK_RESULTS.md](others/benchmarking_V1.0/BENCHMARK_RESULTS.md)
+
+The live report contains initial and fresh live benchmark runs, a second-document
+quality evaluation, browser measurements, limitations, comparisons, and cleanup
+verification. It is one-machine, one-environment evidence and does not claim
+universal RAG accuracy or production readiness.
+
+The historical benchmark archive is intentionally not included in this public
+release. Its absence does not invalidate the reported experimental results,
+and this repository does not provide a fully reproducible historical benchmark
+environment.
 
 ## Project structure
 
@@ -128,14 +129,20 @@ geoRAG/
 ├── frontend/
 │   ├── app/
 │   ├── public/
-│   ├── tests/
 │   ├── package.json
 │   └── package-lock.json
+├── others/
+│   └── benchmarking_V1.0/
+│       ├── BENCHMARK_RESULTS.md
+│       ├── RAG_SPEED_TEST_COMPLETE.md
+│       ├── img/
+│       └── public_screenshots/
+├── LICENSE
 ├── README.md
 └── .gitignore
 ```
 
-Private tests, development-only requirements, datasets, benchmarks, reports, source documents, local logs, and local-only material are excluded from the public repository.
+Private development-only datasets, source documents, local logs, local environment files, generated files, caches, and local-only material are excluded from the public repository. Public benchmark reports, benchmark graphs, and safe screenshots under `others/benchmarking_V1.0/` are intentionally included.
 
 ## Getting Started
 
@@ -143,7 +150,7 @@ Private tests, development-only requirements, datasets, benchmarks, reports, sou
 
 - Git
 - Python 3.10 or newer
-- Node.js 20.9 or newer
+- Node.js 20.16 or newer
 - npm
 - PostgreSQL or Supabase PostgreSQL
 - Qdrant Cloud or a configured Qdrant REST instance
@@ -249,6 +256,12 @@ http://127.0.0.1:8000/docs
 ```
 
 The current API includes system, document, ingestion, search, and grounded-answer endpoints.
+
+## License
+
+This public-release workspace uses the MIT License.
+
+See [LICENSE](LICENSE).
 
 ## License
 
