@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -15,14 +16,14 @@ venv/
 /others/*
 !/others/benchmarking_V1.0/
 
-# Public benchmark reports and safe screenshots are intentionally included.
+# Public benchmark reports and screenshots
 /others/benchmarking_V1.0/*
 !/others/benchmarking_V1.0/BENCHMARK_RESULTS.md
 !/others/benchmarking_V1.0/RAG_SPEED_TEST_COMPLETE.md
 !/others/benchmarking_V1.0/img/
 !/others/benchmarking_V1.0/public_screenshots/
 
-# Keep private files under the public benchmark folder excluded.
+# Keep private files under the public benchmark folder excluded
 /others/benchmarking_V1.0/img/*
 !/others/benchmarking_V1.0/img/1\ SciFact.png
 !/others/benchmarking_V1.0/img/2\ NFCorpus.png
@@ -31,10 +32,13 @@ venv/
 !/others/benchmarking_V1.0/img/7\ RAGAS.png
 !/others/benchmarking_V1.0/img/nfcorpus_all_five_metrics.png
 !/others/benchmarking_V1.0/img/scifact_all_five_metrics.png
+
+# Allow the four approved public screenshots
 /others/benchmarking_V1.0/public_screenshots/*
-!/others/benchmarking_V1.0/public_screenshots/index_safe.png
-!/others/benchmarking_V1.0/public_screenshots/pdf-viewer_safe.png
-!/others/benchmarking_V1.0/public_screenshots/research_safe.png
+!/others/benchmarking_V1.0/public_screenshots/index.png
+!/others/benchmarking_V1.0/public_screenshots/pdf-viewer.png
+!/others/benchmarking_V1.0/public_screenshots/research.png
+!/others/benchmarking_V1.0/public_screenshots/workspace.png
 
 # Private PDF development data and generated document artifacts
 *.pdf
@@ -73,26 +77,23 @@ out/
 .DS_Store
 Thumbs.db
 
-
 # Development-only test dependencies are public and reproducible.
 # backend/requirements-dev.txt remains included.
 
-# Local benchmark captures and generated evaluation artifacts.
+# Local benchmark captures and generated evaluation artifacts
 /backend/evaluation/
 /backend/shadow-test*.log
 *.log
 ~$*.xlsx
 
-# Benchmark data and outputs are ignored by the broad /benchmark/ rule below.
-# Raw application captures may include private document text and stay local.
+# Benchmark data and outputs
 /benchmark/ragas/results/*/pipeline_outputs.jsonl
 
-# Local analysis reports.
+# Local analysis reports
 /backend/reports/
 /docs/DOCUMENT_INGESTION_INTEGRITY_AUDIT.md
 /docs/EVIDENCE_RELEVANCE_CALIBRATION.md
 /docs/EVIDENCE_RELEVANCE_THRESHOLD_EVALUATION.md
-
 
 lines.txt
 
@@ -101,9 +102,8 @@ lines.txt
 /sources/
 /sources.zip
 /docs/
-
 /benchmark/
 /geoRAG_test_documents/
 
-# Private development screenshots contain document names and document content.
+# Private development screenshots
 /frontend/public/readme/*.png
